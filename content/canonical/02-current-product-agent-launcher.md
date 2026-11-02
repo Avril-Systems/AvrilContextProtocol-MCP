@@ -2,11 +2,13 @@
 
 **Status:** CURRENT / WIP  
 **Scope:** Product  
-**Last updated:** 2026-10-05
+**Last updated:** 2026-10-10
 
 ## Product role
 
 The Agent Launcher is Avril's current commercial wedge into the agentic economy.
+
+Public hostname: **`lab.avril.life`** (legacy `agentes.avril.life` redirects here). Brand hub is separate: **`avril.life`** (`avril-life-main`).
 
 ## Core job
 
@@ -14,9 +16,9 @@ The Agent Launcher is Avril's current commercial wedge into the agentic economy.
 
 ## Current code reality
 
-### `Avril-Agentes-Landing`
+### `Lab-Avril-Life` (formerly `Avril-Agentes-Landing`)
 
-Owns public Lab marketing, rental flow, Stripe checkout, Stripe webhook, rental status, and user-facing access to provisioned agents.
+Owns Lab product marketing, rental flow, Stripe checkout, Stripe webhook, rental status, and user-facing access to provisioned agents. Not the apex brand site.
 
 ### `LaunchOpenClaw`
 
@@ -28,7 +30,9 @@ landing → wallet/sign-in where required → `/renta` → Stripe checkout → S
 
 This path is **implemented in code**.
 
-Production proof that a real payment reliably results in a ready agent is still **UNKNOWN**.
+Production proof that a real payment reliably results in a ready agent is **VERIFIED** as of
+2026-11-02: two complete end-to-end runs (OpenClaw and Hermes) closed with zero incidents, peak
+memory at 45 % of the container limit. See `current-state/CURRENT-STATE.md`.
 
 ## Current implementation status
 
@@ -43,10 +47,11 @@ Production proof that a real payment reliably results in a ready agent is still 
 
 ### WIP
 
-- verified production `pay → ready`
-- owner-to-agent persistence
-- operational reliability under capacity / VPS failure
+- owner-to-agent persistence across hosts
+- operational reliability under capacity / VPS failure (concurrency never stress-tested)
 - BYOK as a polished provisioning experience
+- **resolved 2026-11-02:** verified production `pay → ready` on **both** engines
+  (OpenClaw and Hermes, two full E2E runs, zero incidents)
 
 ### MOCK / NOT SHIPPED
 

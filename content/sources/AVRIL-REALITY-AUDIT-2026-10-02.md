@@ -3,6 +3,20 @@
 Reality check from code in three repos (2026-10-02).\
 **Intention baseline (not product evidence):** this package `avril-docs-v0.1`, especially `00`–`03`. Code wins when they conflict (per README hierarchy).
 
+> **⚠️ HISTORICAL SNAPSHOT — superseded on 2026-11-02.**
+>
+> This audit is dated **2026-10-02** and is kept as evidence of where the product stood then.
+> It is **not** the current state. Two findings below are now resolved:
+>
+> - *"prod reliability **UNKNOWN**"* → **VERIFIED**. Two end-to-end runs (OpenClaw + Hermes)
+>   closed with zero incidents on 2026-11-02.
+> - *"Live chargeability = **UNKNOWN**"* → verified with real Stripe live checkout.
+>
+> Other findings still hold: Dashboard spawn path is separate from Lab, Connected/templates
+> not shipped, monthly convert pending.
+>
+> **For current state, read `current-state/CURRENT-STATE.md`.**
+
 ---
 
 ## 1. Repo map
