@@ -15,6 +15,10 @@
 | `avril-rag/` | Pipeline scraping, API FastAPI, contrato parámetros ideas |
 | `upp-security/` | Manuales UPP G2 security readiness |
 
+## Observabilidad (Grafana / Prometheus)
+
+PDFs INF-CONSUMO y STRESS describen **uso** del stack; el cableado (compose, scrape jobs, datasource) está en **`research/openclaw-observability-stack-runbook.md`**.
+
 ## Regla de lectura
 
 - **Producto comercial hoy:** Flujo A (`INF-FLUJO-A`, `launcher-flujo-a-b.md`) — Lab no llama RAG.

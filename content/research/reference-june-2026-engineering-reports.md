@@ -25,6 +25,8 @@ When assigning work to a new team, these are the *shape* of deliverable to ask f
 | `API-005-DESPLIEGUE` | How does async provisioning work? | Deployment store, logger, cleanup semantics |
 | `API-006-ADQUISICION-VPS` | How does the fleet grow? | `capacity-guard.ts` owns auto-provision, not the request path |
 
+**Observability wiring (Grafana/Prometheus compose):** see `research/openclaw-observability-stack-runbook.md` — not in the PDFs alone.
+
 ## The lesson that cost us real money
 
 **Those measurements existed, and we overrode them without noticing.**
