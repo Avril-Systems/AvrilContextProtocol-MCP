@@ -2,7 +2,9 @@
 
 **Status:** reference — the deliverables an agent-team cycle produced, and why they mattered
 **Date recorded:** 2026-11-02
-**Originals:** `~/Projects/Work/Avril/archive` (PDFs, not in any repo)
+**Originals:** `~/Projects/Work/Avril/archive/semester-2026-s1/launch-openclaw/` (PDFs; organized Nov 2026)  
+**Searchable corpus:** `research/semester-2026-s1/` in this repo — see `00-semester-archive-index.md`  
+**Lab pointer:** `Lab-Avril-Life/docs/references/semester-2026-team-deliverables.md`
 
 ## Why this file exists
 
@@ -31,8 +33,9 @@ On 2026-11-01, commit `47f28d1` — subject *"Fix remote seat TLS"* — silently
 `768 → 1792` and the limit `1g → 2.5g`, and tripled the healthcheck grace period. It was a
 band-aid for a slow bootstrap, not a measurement.
 
-Then `lab-vps-capacity.md` documented the band-aid as **"locked"**. The measured value was
-buried in a PDF outside every repo, unreferenced by any spec.
+Then `lab-vps-capacity.md` documented the band-aid as **"locked"**. The measured value sat in PDFs
+until **2026-11-19**, when the semester archive was ingested into `semester-2026-s1/` and linked
+from Lab specs (still **HISTORICAL** — verify against current Contabo / composer before acting).
 
 Two consequences followed:
 
