@@ -167,8 +167,8 @@ cd deploy && docker compose up -d --build
 curl -s https://mcp.avril.life/health   # debe decir "auth":"none"
 ```
 
-Logs: Caddy escribe access log JSON en `~/apps/reverse-proxy/logs/mcp-access.log` y el server MCP loguea
-una línea `[mcp-http] access {...}` por request (sin secretos) en `docker logs avril-mcp-http`.
+Logs: Caddy escribe el access log JSON de `mcp.avril.life` en `docker logs caddy` (rotación 10 MB × 5) y el
+server MCP una línea `[mcp-http] access {...}` por request (sin secretos) en `docker logs avril-mcp-http`.
 
 Caddy:
 
