@@ -27,6 +27,10 @@ Solo necesitas la URL. No hace falta clonar, hacer ingest ni Docker.
 
 Auth en producción: **`none`** (tools de solo lectura; compatible con ChatGPT).
 
+> ⚠️ **No cambies `MCP_AUTH_MODE` a `required`.** ChatGPT solo soporta OAuth 2.1 o *No authentication*; no puede
+> enviar un `Bearer`/API key estático, así que `required` deja el conector inservible (401 sin metadata OAuth).
+> Si necesitas auth real para ChatGPT, hay que implementar OAuth 2.1 en este server. Detalle en `deploy/.env.example`.
+
 ### ChatGPT (paso a paso)
 
 1. Activa **Developer mode**: ChatGPT → **Settings → Security and login → Developer mode**.
@@ -152,6 +156,19 @@ cp .env.example .env   # secrets — nunca commitear este archivo
 docker compose up -d --build
 curl http://127.0.0.1:3012/health
 ```
+
+El repo del VPS es un **clon git** (`origin` → GitHub), no una copia manual: para actualizar, `git pull` y recrear.
+Una copia manual fue lo que permitió que producción se desviara del repo (auth `required`) sin dejar rastro.
+
+```bash
+# Actualizar en el VPS
+cd ~/MCP-Avril && git pull --ff-only
+cd deploy && docker compose up -d --build
+curl -s https://mcp.avril.life/health   # debe decir "auth":"none"
+```
+
+Logs: Caddy escribe access log JSON en `~/apps/reverse-proxy/logs/mcp-access.log` y el server MCP loguea
+una línea `[mcp-http] access {...}` por request (sin secretos) en `docker logs avril-mcp-http`.
 
 Caddy:
 

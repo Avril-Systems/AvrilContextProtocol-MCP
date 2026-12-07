@@ -62,6 +62,40 @@ app.use((req, res, next) => {
   next();
 });
 
+// Caddy is the only ingress (172.17.0.1:3012), so trust its X-Forwarded-For for real client IPs.
+app.set('trust proxy', true);
+
+/** One structured line per request. Never logs bodies, headers or secrets. */
+app.use((req, res, next) => {
+  if (req.path === '/health') {
+    next();
+    return;
+  }
+
+  const startedAt = Date.now();
+  res.on('finish', () => {
+    const body = req.body as { method?: unknown; params?: { name?: unknown } } | undefined;
+    const userAgent = req.headers['user-agent'];
+    console.log(
+      `[mcp-http] access ${JSON.stringify({
+        method: req.method,
+        path: req.path,
+        status: res.statusCode,
+        ms: Date.now() - startedAt,
+        ip: req.ip,
+        origin: req.headers.origin ?? null,
+        session: req.headers['mcp-session-id'] ?? null,
+        rpc: typeof body?.method === 'string' ? body.method : null,
+        tool: typeof body?.params?.name === 'string' ? body.params.name : null,
+        keyed: Boolean(req.headers.authorization ?? req.headers['x-api-key']),
+        ua: typeof userAgent === 'string' ? userAgent.slice(0, 120) : null,
+      })}`
+    );
+  });
+
+  next();
+});
+
 app.get('/health', (_req, res) => {
   res.json({
     ok: true,
